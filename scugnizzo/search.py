@@ -115,7 +115,7 @@ def run(seconds, workers, root):
         if not prev_champs:
             break                                                  # first run: nothing to compare against
         old = prev_champs.get(t, {}).get("val", 0.0)
-        if (t in OPEN and f["val"] >= old + 0.02) or (old < 0.99 <= f["val"]):
+        if (t in OPEN and f["val"] >= old + 0.05) or (old < 0.99 <= f["val"]):   # open task jumps, or a task solved for the first time
             alerts.append(f"- **{t}**: {old:.3f} -> {f['val']:.3f}  `{f['readable']}`")
         if t in prev_champs and prev_champs[t]["val"] > f["val"]:
             final[t] = prev_champs[t]                              # never lose a previous champion
