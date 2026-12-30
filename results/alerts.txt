@@ -1,8 +1,1 @@
-- **copy**: 0.000 -> 1.000  `GATHER(X, OFFSET(FIRST(EQ(X, X)), 1))`
-- **recall**: 0.000 -> 1.000  `GATHER(X, OFFSET(FIRST(EQ(X, X)), 1))`
-- **gap**: 0.000 -> 1.000  `GATHER(X, OFFSET(FIRST(EQ(X, X)), 2))`
-- **pairkey**: 0.000 -> 1.000  `GATHER(X, FIRST(AND(EQ(SHIFT(X, 1), SHIFT(X, 2)), EQ(X, SHIFT(X, 1)))))`
-- **count**: 0.000 -> 1.000  `NUMTOK(COUNT(EQ(X, X)))`
-- **prevprev**: 0.000 -> 1.000  `GATHER(X, OFFSET(LAST(EQ(X, X)), -1))`
-- **majority**: 0.000 -> 0.487  `GATHER(GATHER(X, FIRST(OR(AND(SAMEMOD(2), EQ(SHIFT(X, 2), X)), EQ(X, X)))), OFFSET(FIRST(OR(AND(POSMOD(2, 3), SAMEMOD(3)), EQ(X, X))), 2))`
-- **text**: 0.000 -> 0.140  `GATHER(X, OFFSET(FIRST(OR(EQ(NUMTOK(COUNT(POSMOD(2, 3))), NUMTOK(COUNT(POSMOD(2, 2)))), EQ(X, X))), 1))`
+- **majority**: 0.487 -> 0.513  `GATHER(X, FIRST(OR(AND(OR(EQ(SHIFT(X, 1), X), POSMOD(3, 2)), EQ(GATHER(SHIFT(X, 1), FIRST(POSMOD(3, 2))), SHIFT(X, 2))), AND(EQ(X, X), OR(EQ(X, SHIFT(X, 1)), POSMOD(3, 2))))))`
