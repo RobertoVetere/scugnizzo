@@ -1,1 +1,0 @@
-- **majority**: 0.487 -> 0.513  `GATHER(X, FIRST(OR(AND(OR(EQ(SHIFT(X, 1), X), POSMOD(3, 2)), EQ(GATHER(SHIFT(X, 1), FIRST(POSMOD(3, 2))), SHIFT(X, 2))), AND(EQ(X, X), OR(EQ(X, SHIFT(X, 1)), POSMOD(3, 2))))))`
