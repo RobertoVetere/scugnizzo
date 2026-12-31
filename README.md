@@ -14,3 +14,14 @@ architecture: whatever it finds, it finds by itself.
 - `.github/workflows/engine.yml` — runs every 6 hours; opens an issue when something promising appears
 
 Run locally: `pip install numpy && python run.py --minutes 2`
+
+## v2: evolved learning rules
+
+`scugnizzo/rules.py` evolves whole learning algorithms (setup / predict / learn) from basic math operations on
+scalar, vector and matrix registers. Nothing tells them to use gradients. Each candidate learns small tasks it has
+never seen, from a few examples seen once, and is compared with classic methods on the same examples
+(SGD with the best learning rate in hindsight, closed-form ridge, nearest centroid), including task families that are
+never used during the search (e.g. XOR, where every classic linear method stays at chance).
+
+- `results_rules/REPORT.md` — champion rule, its accuracy and correlation vs baselines
+- `.github/workflows/rules.yml` — runs every 6 hours, offset from the circuit engine; opens an issue if a rule beats the baselines on held-out families
