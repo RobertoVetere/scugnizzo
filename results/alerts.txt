@@ -1,0 +1,1 @@
+- **majority**: 0.547 -> 0.671  `GATHER(X, FIRST(EQ(NUMTOK(COUNT(EQ(SHIFT(X, 1), SHIFT(X, 1)))), NUMTOK(COUNT(EQ(X, X))))))`
