@@ -167,6 +167,9 @@ def family(name, K, ntr, nte, seed):
         elif name == "mlp":
             x = rng.normal(0, 1, (n, D)); W1 = rng.normal(0, 1, (D, 8)); w2 = rng.normal(0, 1, 8)
             h = np.maximum(x @ W1, 0) @ w2; lab = (h > np.median(h)).astype(np.float32)
+        elif name == "rings":
+            x = rng.normal(0, 1, (n, D)); r = x[:, 0] ** 2 + x[:, 1] ** 2; lab = (r > np.median(r)).astype(np.float32)
+            x = x @ np.linalg.qr(rng.normal(0, 1, (D, D)))[0]
         elif name == "xor":
             x = rng.normal(0, 1, (n, D)); lab = ((x[:, 0] > 0) ^ (x[:, 1] > 0)).astype(np.float32)
             x = x @ np.linalg.qr(rng.normal(0, 1, (D, D)))[0]
@@ -175,7 +178,7 @@ def family(name, K, ntr, nte, seed):
     return X[:, :ntr], y[:, :ntr], X[:, ntr:], y[:, ntr:]
 
 
-TRAIN_FAMILIES = ("digits", "linear")
+TRAIN_FAMILIES = ("digits", "linear", "rings")
 HELDOUT_FAMILIES = ("digits2", "mlp", "xor")
 
 
