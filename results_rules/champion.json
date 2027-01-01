@@ -1,27 +1,30 @@
 {
- "program": "((('S_SIGN', 0, 1), ('S_HEAVI', 4, 1), ('S_ADD', 1, 1, 0), ('S_MIN', 3, 1, 2), ('M_ADD', 0, 0, 0), ('M_TMATVEC', 0, 0, 0), ('S_MUL', 2, 0, 4), ('V_TANH', 0, 2), ('S_ABS', 3, 1)), (('M_ADD', 0, 0, 0), ('M_ADD', 0, 0, 0), ('S_SUB', 3, 2, 2), ('M_SCALE', 0, 4, 0), ('S_CONST', 4, 0.01), ('S_TANH', 1, 1), ('S_HEAVI', 3, 3), ('M_MATVEC', 3, 0, 1), ('V_DOT', 1, 1, 0), ('S_ABS', 2, 4)), (('V_ADD', 1, 2, 1), ('S_SUB', 2, 0, 2), ('M_ADD', 0, 0, 0), ('S_HEAVI', 2, 2), ('S_ADD', 0, 0, 0), ('V_ADD', 2, 3, 1), ('V_SCALE', 2, 0, 0), ('V_SUB', 2, 2, 0), ('S_DIV', 4, 0, 0), ('M_ADD', 0, 0, 0), ('S_HEAVI', 4, 3)))",
- "readable": "setup:\n  S_SIGN 0 1\n  S_HEAVI 4 1\n  S_ADD 1 1 0\n  S_MIN 3 1 2\n  M_ADD 0 0 0\n  M_TMATVEC 0 0 0\n  S_MUL 2 0 4\n  V_TANH 0 2\n  S_ABS 3 1\npredict:\n  M_ADD 0 0 0\n  M_ADD 0 0 0\n  S_SUB 3 2 2\n  M_SCALE 0 4 0\n  S_CONST 4 0.01\n  S_TANH 1 1\n  S_HEAVI 3 3\n  M_MATVEC 3 0 1\n  V_DOT 1 1 0\n  S_ABS 2 4\nlearn:\n  V_ADD 1 2 1\n  S_SUB 2 0 2\n  M_ADD 0 0 0\n  S_HEAVI 2 2\n  S_ADD 0 0 0\n  V_ADD 2 3 1\n  V_SCALE 2 0 0\n  V_SUB 2 2 0\n  S_DIV 4 0 0\n  M_ADD 0 0 0\n  S_HEAVI 4 3",
+ "program": "((('V_NORM', 1, 0), ('S_MUL', 3, 1, 4), ('V_SIGN', 0, 1), ('V_SUB', 2, 2, 3), ('V_SIGN', 0, 2), ('V_TANH', 3, 3), ('V_TANH', 1, 2), ('S_SIGN', 4, 3), ('S_ABS', 2, 1)), (('V_DOT', 1, 0, 0), ('S_ADD', 1, 2, 1), ('M_SCALE', 0, 4, 0), ('S_MAX', 4, 3, 3), ('S_TANH', 0, 3), ('S_DIV', 2, 4, 0), ('V_ADD', 2, 1, 2), ('V_DOT', 1, 2, 0), ('M_SCALE', 0, 3, 0), ('V_MUL', 1, 1, 1)), (('S_MIN', 4, 3, 0), ('V_ADD', 1, 2, 0), ('S_MAX', 0, 4, 1), ('V_TANH', 1, 2), ('V_ADD', 2, 0, 3), ('V_SCALE', 2, 4, 2), ('V_FILL', 3, 1.0), ('S_CONST', 3, 0.01), ('S_CONST', 0, 1.0), ('M_SCALE', 0, 2, 0), ('V_SUB', 3, 1, 0)))",
+ "readable": "setup:\n  V_NORM 1 0\n  S_MUL 3 1 4\n  V_SIGN 0 1\n  V_SUB 2 2 3\n  V_SIGN 0 2\n  V_TANH 3 3\n  V_TANH 1 2\n  S_SIGN 4 3\n  S_ABS 2 1\npredict:\n  V_DOT 1 0 0\n  S_ADD 1 2 1\n  M_SCALE 0 4 0\n  S_MAX 4 3 3\n  S_TANH 0 3\n  S_DIV 2 4 0\n  V_ADD 2 1 2\n  V_DOT 1 2 0\n  M_SCALE 0 3 0\n  V_MUL 1 1 1\nlearn:\n  S_MIN 4 3 0\n  V_ADD 1 2 0\n  S_MAX 0 4 1\n  V_TANH 1 2\n  V_ADD 2 0 3\n  V_SCALE 2 4 2\n  V_FILL 3 1.0\n  S_CONST 3 0.01\n  S_CONST 0 1.0\n  M_SCALE 0 2 0\n  V_SUB 3 1 0",
  "scores": {
-  "digits": 0.7699218750000001,
-  "linear": 0.7985156250000001,
-  "digits2": 0.7210156249999999,
-  "mlp": 0.7477343750000001,
-  "xor": 0.499375
+  "digits": 0.9064062500000001,
+  "linear": 0.7364843750000001,
+  "rings": 0.498515625,
+  "digits2": 0.93046875,
+  "mlp": 0.6896875,
+  "xor": 0.5018750000000001
  },
  "corr": {
-  "digits": 0.8522692370465997,
-  "linear": 0.646041519106932,
-  "digits2": 0.8577987044585899,
-  "mlp": 0.5600625730478767,
-  "xor": -0.0017572781801138172
+  "digits": 0.850252578804273,
+  "linear": 0.5420494482966891,
+  "rings": -0.008608887981589835,
+  "digits2": 0.8727271335567302,
+  "mlp": 0.44978095077195707,
+  "xor": -0.005447642354562743
  },
  "margin_vs_best_baseline": {
-  "digits": -0.19156249999999986,
-  "linear": -0.02937499999999993,
-  "digits2": -0.2439062500000001,
-  "mlp": -0.015859374999999898,
-  "xor": -0.005234375000000013
+  "digits": -0.05507812499999987,
+  "linear": -0.09140624999999991,
+  "rings": 0.002734375000000011,
+  "digits2": -0.04304687500000004,
+  "mlp": -0.06390624999999994,
+  "xor": -0.0013281249999999023
  },
- "heldout_margin": -0.08833333333333333,
- "time": "2026-12-31 10:35 UTC"
+ "heldout_margin": -0.03609374999999996,
+ "time": "2027-01-01 01:13 UTC"
 }
