@@ -269,6 +269,8 @@ def run(seconds, workers):
     alerts = []
     if held_margin > 0.0 and (prev is None or held_margin > prev.get("heldout_margin", -1) + 0.01):
         alerts.append(f"- learning rule beats the best classic baseline on held-out task families by {held_margin*100:.1f} points on average")
+    if prev is not None and set(prev["scores"]) != set(sc):   # task families changed: re-judge the old champion
+        old = ast.literal_eval(prev["program"]); prev = dict(prev, scores=judge(old), corr=corr(old))
     if prev is None or np.mean(list(sc.values())) >= np.mean(list(prev["scores"].values())):
         json.dump(record, open(cpath, "w"), indent=1)
     else:
