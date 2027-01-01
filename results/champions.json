@@ -24,16 +24,16 @@
   "size": 13
  },
  "twohop": {
-  "prog": "('GATHER', ('GATHER', ('GATHER', ('X',), ('OFFSET', ('LAST', ('POSMOD', 2, 2)), 1)), ('OFFSET', ('FIRST', ('OR', ('EQ', ('SHIFT', ('X',), 2), ('SHIFT', ('X',), 1)), ('AND', ('POSMOD', 3, 2), ('POSMOD', 3, 3)))), 1)), ('OFFSET', ('LAST', ('OR', ('EQ', ('X',), ('SHIFT', ('X',), 2)), ('EQ', ('X',), ('X',)))), 1))",
-  "readable": "GATHER(GATHER(GATHER(X, OFFSET(LAST(POSMOD(2, 2)), 1)), OFFSET(FIRST(OR(EQ(SHIFT(X, 2), SHIFT(X, 1)), AND(POSMOD(3, 2), POSMOD(3, 3)))), 1)), OFFSET(LAST(OR(EQ(X, SHIFT(X, 2)), EQ(X, X))), 1))",
-  "val": 0.535,
-  "size": 28
+  "prog": "('GATHER', ('GATHER', ('GATHER', ('X',), ('OFFSET', ('LAST', ('POSMOD', 2, 2)), 1)), ('OFFSET', ('FIRST', ('EQ', ('SHIFT', ('X',), 2), ('X',))), 2)), ('OFFSET', ('LAST', ('EQ', ('X',), ('SHIFT', ('X',), 2))), 1))",
+  "readable": "GATHER(GATHER(GATHER(X, OFFSET(LAST(POSMOD(2, 2)), 1)), OFFSET(FIRST(EQ(SHIFT(X, 2), X)), 2)), OFFSET(LAST(EQ(X, SHIFT(X, 2))), 1))",
+  "val": 0.5433,
+  "size": 19
  },
  "threehop": {
-  "prog": "('GATHER', ('GATHER', ('X',), ('LAST', ('AND', ('POSMOD', 2, 3), ('EQ', ('X',), ('SHIFT', ('X',), 1))))), ('OFFSET', ('LAST', ('EQ', ('X',), ('GATHER', ('SHIFT', ('X',), 1), ('FIRST', ('EQ', ('X',), ('X',)))))), 1))",
-  "readable": "GATHER(GATHER(X, LAST(AND(POSMOD(2, 3), EQ(X, SHIFT(X, 1))))), OFFSET(LAST(EQ(X, GATHER(SHIFT(X, 1), FIRST(EQ(X, X))))), 1))",
-  "val": 0.3267,
-  "size": 21
+  "prog": "('GATHER', ('GATHER', ('X',), ('OFFSET', ('FIRST', ('EQ', ('X',), ('X',))), 1)), ('OFFSET', ('LAST', ('EQ', ('X',), ('GATHER', ('SHIFT', ('X',), 1), ('LAST', ('EQ', ('X',), ('X',)))))), 1))",
+  "readable": "GATHER(GATHER(X, OFFSET(FIRST(EQ(X, X)), 1)), OFFSET(LAST(EQ(X, GATHER(SHIFT(X, 1), LAST(EQ(X, X))))), 1))",
+  "val": 0.3283,
+  "size": 19
  },
  "count": {
   "prog": "('NUMTOK', ('COUNT', ('EQ', ('X',), ('X',))))",
