@@ -2,12 +2,12 @@ name: engine
 
 on:
   schedule:
-    - cron: "23 */6 * * *"        # every 6 hours
+    - cron: "7 * * * *"           # every hour (public repo: unlimited minutes)
   workflow_dispatch:
     inputs:
       minutes:
         description: "Search minutes"
-        default: "40"
+        default: "50"
 
 permissions:
   contents: write
@@ -28,7 +28,7 @@ jobs:
           python-version: "3.12"
       - run: pip install numpy
       - name: Search
-        run: python run.py --minutes "${{ github.event.inputs.minutes || '40' }}" --workers 4
+        run: python run.py --minutes "${{ github.event.inputs.minutes || '50' }}" --workers 4
       - name: Save results
         run: |
           git config user.name "scugnizzo-bot"

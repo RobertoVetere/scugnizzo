@@ -2,12 +2,12 @@ name: rules
 
 on:
   schedule:
-    - cron: "53 2-23/6 * * *"     # every 6 hours, 3.5 hours after the circuit engine
+    - cron: "37 * * * *"          # every hour, half an hour after the circuit engine
   workflow_dispatch:
     inputs:
       minutes:
         description: "Search minutes"
-        default: "40"
+        default: "50"
 
 permissions:
   contents: write
@@ -28,7 +28,7 @@ jobs:
           python-version: "3.12"
       - run: pip install numpy
       - name: Evolve learning rules
-        run: python run_rules.py --minutes "${{ github.event.inputs.minutes || '40' }}" --workers 4
+        run: python run_rules.py --minutes "${{ github.event.inputs.minutes || '50' }}" --workers 4
       - name: Save results
         run: |
           git config user.name "scugnizzo-bot"
