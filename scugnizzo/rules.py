@@ -199,6 +199,23 @@ def baselines(task):
     m1 = (Xtr * ytr[..., None]).sum(1) / ytr.sum(1, keepdims=True).clip(1); m0 = (Xtr * (1 - ytr[..., None])).sum(1) / (1 - ytr).sum(1, keepdims=True).clip(1)
     d1 = ((Xte - m1[:, None]) ** 2).sum(2); d0 = ((Xte - m0[:, None]) ** 2).sum(2)
     out["nearest_centroid"] = ((d1 < d0) == (yte > 0.5)).mean()
+    # nonlinear classics: k-nearest neighbours, RBF kernel ridge, ridge on quadratic features
+    dist = ((Xte[:, :, None, :] - Xtr[:, None, :, :]) ** 2).sum(3)                     # K, nte, ntr
+    best_knn = 0
+    for k in (1, 3, 5, 9):
+        nn = np.argsort(dist, 2)[:, :, :k]; vote = np.take_along_axis(np.broadcast_to(ytr[:, None, :], dist.shape), nn, 2).mean(2)
+        best_knn = max(best_knn, ((vote > 0.5) == (yte > 0.5)).mean())
+    out["knn_best_k"] = best_knn
+    dtr = ((Xtr[:, :, None, :] - Xtr[:, None, :, :]) ** 2).sum(3); best_rbf = 0
+    for g in (0.01, 0.03, 0.1):
+        Kt = np.exp(-g * dtr); Kv = np.exp(-g * dist)
+        a = np.linalg.solve(Kt + 0.1 * np.eye(Kt.shape[1]), (2 * ytr - 1)[..., None])[..., 0]
+        best_rbf = max(best_rbf, ((np.einsum("kij,kj->ki", Kv, a) > 0) == (yte > 0.5)).mean())
+    out["rbf_kernel_best"] = best_rbf
+    q = lambda X: np.concatenate([X, (X[..., :, None] * X[..., None, :]).reshape(X.shape[0], X.shape[1], -1), np.ones(X.shape[:2] + (1,))], 2)
+    Qtr, Qte = q(Xtr), q(Xte); A = np.einsum("kni,knj->kij", Qtr, Qtr) + np.eye(Qtr.shape[2])
+    w = np.linalg.solve(A, np.einsum("kni,kn->ki", Qtr, 2 * ytr - 1)[..., None])[..., 0]
+    out["quadratic_ridge"] = ((np.einsum("kni,ki->kn", Qte, w) > 0) == (yte > 0.5)).mean()
     return {k: float(v) for k, v in out.items()}
 
 
@@ -279,9 +296,9 @@ def run(seconds, workers):
     lines = ["# Scugnizzo v2: evolved learning rules", "",
              f"Last run: {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())}, {n} learning algorithms tried in {(time.time()-t0)/60:.1f} min on {workers} workers.", "",
              "Each learner sees 60 training examples once, online, then is tested on 200 unseen examples.", "",
-             "| task family | used in search? | champion accuracy | champion correlation | SGD (best lr) | ridge | nearest centroid |", "|---|---|---|---|---|---|---|"]
+             "| task family | used in search? | champion accuracy | champion correlation | SGD (best lr) | ridge | nearest centroid | kNN | RBF kernel | quadratic ridge |", "|---|---|---|---|---|---|---|---|---|---|"]
     for f in TRAIN_FAMILIES + HELDOUT_FAMILIES:
-        b = base[f]; lines.append(f"| {f} | {'yes' if f in TRAIN_FAMILIES else 'no'} | {record['scores'][f]:.3f} | {record.get('corr', {}).get(f, 0):.2f} | {b['sgd_logistic_best_lr']:.3f} | {b['ridge_closed_form']:.3f} | {b['nearest_centroid']:.3f} |")
+        b = base[f]; lines.append(f"| {f} | {'yes' if f in TRAIN_FAMILIES else 'no'} | {record['scores'][f]:.3f} | {record.get('corr', {}).get(f, 0):.2f} | {b['sgd_logistic_best_lr']:.3f} | {b['ridge_closed_form']:.3f} | {b['nearest_centroid']:.3f} | {b['knn_best_k']:.3f} | {b['rbf_kernel_best']:.3f} | {b['quadratic_ridge']:.3f} |")
     lines += ["", "## Champion learning algorithm", "", "```", record["readable"], "```", "", "## Alerts this run", ""] + (alerts or ["- none"])
     open(os.path.join(rdir, "REPORT.md"), "w").write("\n".join(lines) + "\n")
     open(os.path.join(rdir, "alerts.txt"), "w").write("\n".join(alerts))
