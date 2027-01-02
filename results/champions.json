@@ -1,9 +1,9 @@
 {
  "copy": {
-  "prog": "('GATHER', ('X',), ('OFFSET', ('LAST', ('EQ', ('X',), ('X',))), 1))",
-  "readable": "GATHER(X, OFFSET(LAST(EQ(X, X)), 1))",
+  "prog": "('SHIFT', ('SHIFT', ('SHIFT', ('SHIFT', ('X',), 3), 3), 3), 3)",
+  "readable": "SHIFT(SHIFT(SHIFT(SHIFT(X, 3), 3), 3), 3)",
   "val": 1.0,
-  "size": 7
+  "size": 5
  },
  "recall": {
   "prog": "('GATHER', ('X',), ('OFFSET', ('LAST', ('EQ', ('X',), ('X',))), 1))",
@@ -30,10 +30,10 @@
   "size": 19
  },
  "threehop": {
-  "prog": "('GATHER', ('GATHER', ('X',), ('OFFSET', ('FIRST', ('OR', ('EQ', ('X',), ('SHIFT', ('X',), 1)), ('AND', ('EQ', ('X',), ('X',)), ('POSMOD', 2, 2)))), 1)), ('OFFSET', ('LAST', ('EQ', ('X',), ('GATHER', ('SHIFT', ('X',), 1), ('LAST', ('EQ', ('X',), ('X',)))))), 1))",
-  "readable": "GATHER(GATHER(X, OFFSET(FIRST(OR(EQ(X, SHIFT(X, 1)), AND(EQ(X, X), POSMOD(2, 2)))), 1)), OFFSET(LAST(EQ(X, GATHER(SHIFT(X, 1), LAST(EQ(X, X))))), 1))",
+  "prog": "('GATHER', ('GATHER', ('X',), ('FIRST', ('EQ', ('X',), ('SHIFT', ('X',), 1)))), ('OFFSET', ('LAST', ('EQ', ('X',), ('GATHER', ('SHIFT', ('X',), 1), ('LAST', ('EQ', ('X',), ('X',)))))), 1))",
+  "readable": "GATHER(GATHER(X, FIRST(EQ(X, SHIFT(X, 1)))), OFFSET(LAST(EQ(X, GATHER(SHIFT(X, 1), LAST(EQ(X, X))))), 1))",
   "val": 0.3283,
-  "size": 26
+  "size": 19
  },
  "count": {
   "prog": "('NUMTOK', ('COUNT', ('EQ', ('X',), ('X',))))",
@@ -42,16 +42,16 @@
   "size": 5
  },
  "prevprev": {
-  "prog": "('GATHER', ('X',), ('OFFSET', ('LAST', ('EQ', ('X',), ('X',))), -1))",
-  "readable": "GATHER(X, OFFSET(LAST(EQ(X, X)), -1))",
+  "prog": "('GATHER', ('SHIFT', ('X',), 1), ('LAST', ('EQ', ('X',), ('X',))))",
+  "readable": "GATHER(SHIFT(X, 1), LAST(EQ(X, X)))",
   "val": 1.0,
   "size": 7
  },
  "majority": {
-  "prog": "('GATHER', ('X',), ('FIRST', ('EQ', ('NUMTOK', ('COUNT', ('EQ', ('SHIFT', ('X',), 1), ('SHIFT', ('X',), 1)))), ('NUMTOK', ('COUNT', ('EQ', ('X',), ('X',)))))))",
-  "readable": "GATHER(X, FIRST(EQ(NUMTOK(COUNT(EQ(SHIFT(X, 1), SHIFT(X, 1)))), NUMTOK(COUNT(EQ(X, X))))))",
+  "prog": "('GATHER', ('X',), ('FIRST', ('EQ', ('SHIFT', ('NUMTOK', ('COUNT', ('EQ', ('X',), ('X',)))), 1), ('NUMTOK', ('COUNT', ('EQ', ('X',), ('X',)))))))",
+  "readable": "GATHER(X, FIRST(EQ(SHIFT(NUMTOK(COUNT(EQ(X, X))), 1), NUMTOK(COUNT(EQ(X, X))))))",
   "val": 0.6708,
-  "size": 16
+  "size": 15
  },
  "text": {
   "prog": "('GATHER', ('X',), ('OFFSET', ('FIRST', ('OR', ('EQ', ('NUMTOK', ('COUNT', ('POSMOD', 3, 2))), ('NUMTOK', ('COUNT', ('POSMOD', 3, 3)))), ('EQ', ('X',), ('X',)))), 1))",
