@@ -1,6 +1,6 @@
 # Scugnizzo v2: evolved learning rules
 
-Last run: 2027-01-01 19:20 UTC, 155824 learning algorithms tried in 50.3 min on 4 workers.
+Last run: 2027-01-02 00:57 UTC, 151393 learning algorithms tried in 50.3 min on 4 workers.
 
 Each learner sees 60 training examples once, online, then is tested on 200 unseen examples.
 
